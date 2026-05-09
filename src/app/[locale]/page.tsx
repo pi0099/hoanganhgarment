@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/ui/reveal";
+import { ExportMarketChart } from "@/components/site/export-market-chart";
 import { dictionary } from "@/data/company-content";
 import { isLocale } from "@/lib/i18n";
 import { notFound } from "next/navigation";
@@ -314,7 +315,13 @@ export default async function LocaleHomePage({ params }: Props) {
       <section className="border-y border-teal-200 bg-[linear-gradient(180deg,#0e7490_0%,#21ace0_100%)] py-12 sm:py-14">
         <Container>
           <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">{t.home.marketTitle}</h2>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          <p className="mt-3 max-w-3xl text-sm leading-7 text-cyan-50 sm:text-base">{t.markets.intro}</p>
+          <Reveal>
+            <div className="mt-7">
+              <ExportMarketChart markets={t.markets.list} />
+            </div>
+          </Reveal>
+          <div className="mt-7 grid gap-4 sm:grid-cols-2">
             {t.markets.list.map((market, idx) => (
               <Reveal key={market.name} delay={idx * 0.06}>
                 <div className="rounded-xl border border-cyan-100/30 bg-white/95 p-5 shadow-md shadow-cyan-900/20">
