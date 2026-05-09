@@ -14,8 +14,11 @@ export function SiteFooter({ locale }: Props) {
     <footer className="mt-16 border-t border-teal-700/40 bg-[linear-gradient(120deg,#07364a_0%,#0b5f78_55%,#0e7490_100%)] py-10">
       <Container className="grid gap-6 text-sm text-cyan-50 md:grid-cols-2">
         <div>
-          <p className="font-semibold text-white">{t.siteName}</p>
-          <p className="mt-2 text-cyan-100/90">{t.footer.text}</p>
+          <p className="text-lg font-semibold text-white">{t.siteName}</p>
+          <p className="mt-1 text-xs font-medium uppercase tracking-[0.18em] text-cyan-100">
+            {t.brandSubtitle}
+          </p>
+          <p className="mt-3 text-cyan-100/90">{t.footer.text}</p>
         </div>
         <div className="grid grid-cols-2 gap-2 sm:max-w-md sm:justify-self-end">
           <Link href={`/${locale}/about`} className="hover:text-white">

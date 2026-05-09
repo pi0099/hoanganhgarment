@@ -25,6 +25,25 @@ export default async function LocaleHomePage({ params }: Props) {
     "https://commons.wikimedia.org/wiki/Special:FilePath/Dress_Shirt_production_Line_allocation_in_a_RMG_factory_of_Bangladesh.JPG",
     "https://commons.wikimedia.org/wiki/Special:FilePath/Alpha_Factory-Sewing_Floor_80-90.jpg",
   ];
+  const capabilityImages = [
+    "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=1400&q=80",
+    "https://images.unsplash.com/photo-1612423284934-2850a4ea6b0f?auto=format&fit=crop&w=1400&q=80",
+    "https://images.unsplash.com/photo-1556906781-9a412961c28c?auto=format&fit=crop&w=1400&q=80",
+  ];
+  const processSteps =
+    locale === "vi"
+      ? [
+          { title: "Phát triển mẫu", detail: "Phối hợp thiết kế và duyệt mẫu trước sản xuất." },
+          { title: "Sản xuất hàng loạt", detail: "Triển khai chuyền may theo tiêu chuẩn kỹ thuật đã chốt." },
+          { title: "QA & đóng gói", detail: "Kiểm hàng đa bước, hoàn thiện đóng gói xuất khẩu." },
+          { title: "Giao hàng quốc tế", detail: "Điều phối logistics đúng lịch và minh bạch tiến độ." },
+        ]
+      : [
+          { title: "Sample development", detail: "Collaborative design review and pre-production approval." },
+          { title: "Bulk manufacturing", detail: "Line execution under confirmed technical standards." },
+          { title: "QA & packing", detail: "Multi-step quality checks and export-grade packing." },
+          { title: "Global delivery", detail: "Logistics coordination with transparent milestones." },
+        ];
 
   return (
     <>
@@ -99,6 +118,56 @@ export default async function LocaleHomePage({ params }: Props) {
             <h2 className="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">{t.home.aboutTitle}</h2>
             <p className="mt-4 max-w-4xl text-base leading-7 text-slate-600">{t.home.aboutText}</p>
           </Reveal>
+        </Container>
+      </section>
+
+      <section className="border-y border-teal-200 bg-white py-12 sm:py-14">
+        <Container>
+          <Reveal>
+            <h2 className="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+              {locale === "vi" ? "Năng lực vận hành thực tế" : "Operational capability in action"}
+            </h2>
+          </Reveal>
+          <div className="mt-7 grid gap-4 lg:grid-cols-[1.3fr_0.7fr]">
+            <Reveal>
+              <div className="relative overflow-hidden rounded-2xl">
+                <Image
+                  src={capabilityImages[0]}
+                  alt="Garment production capability"
+                  width={1400}
+                  height={850}
+                  className="h-72 w-full object-cover sm:h-80"
+                />
+                <div className="absolute inset-0 bg-gradient-to-r from-teal-900/50 to-transparent" />
+              </div>
+            </Reveal>
+            <div className="grid gap-4">
+              <Reveal delay={0.05}>
+                <div className="relative overflow-hidden rounded-2xl">
+                  <Image
+                    src={capabilityImages[1]}
+                    alt="Production line"
+                    width={1200}
+                    height={800}
+                    className="h-40 w-full object-cover sm:h-44"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-r from-teal-900/40 to-transparent" />
+                </div>
+              </Reveal>
+              <Reveal delay={0.1}>
+                <div className="relative overflow-hidden rounded-2xl">
+                  <Image
+                    src={capabilityImages[2]}
+                    alt="Quality check"
+                    width={1200}
+                    height={800}
+                    className="h-40 w-full object-cover sm:h-44"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-r from-teal-900/40 to-transparent" />
+                </div>
+              </Reveal>
+            </div>
+          </div>
         </Container>
       </section>
 
@@ -215,6 +284,27 @@ export default async function LocaleHomePage({ params }: Props) {
                   <p className="text-2xl font-semibold text-teal-700">{machine.count}</p>
                   <p className="mt-1 text-sm text-slate-600">{machine.name}</p>
                 </div>
+              </Reveal>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section className="border-y border-cyan-300/30 bg-[linear-gradient(140deg,#062f40_0%,#0a5b75_55%,#21ace0_110%)] py-12 sm:py-14">
+        <Container>
+          <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+            {locale === "vi" ? "Quy trình sản xuất xuất khẩu" : "Export production workflow"}
+          </h2>
+          <div className="mt-7 grid gap-4 md:grid-cols-4">
+            {processSteps.map((step, idx) => (
+              <Reveal key={step.title} delay={idx * 0.06}>
+                <article className="rounded-xl border border-white/20 bg-white/10 p-5 backdrop-blur">
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-100">
+                    {locale === "vi" ? "Bước" : "Step"} {idx + 1}
+                  </p>
+                  <h3 className="mt-3 text-lg font-semibold text-white">{step.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-cyan-50">{step.detail}</p>
+                </article>
               </Reveal>
             ))}
           </div>

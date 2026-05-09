@@ -21,7 +21,7 @@ export function SiteHeader({ locale }: Props) {
   ];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-teal-300/60 bg-[linear-gradient(180deg,rgba(255,255,255,0.98)_0%,rgba(235,250,255,0.98)_100%)] backdrop-blur">
       <Container className="py-3">
         <div className="flex items-center justify-between gap-3">
           <Link href={`/${locale}`} className="flex items-center gap-3">
@@ -30,7 +30,7 @@ export function SiteHeader({ locale }: Props) {
               alt="Partner logo"
               width={44}
               height={44}
-              className="h-11 w-11 rounded-lg border border-slate-200 bg-white object-contain p-1"
+              className="h-11 w-11 rounded-lg border border-teal-200 bg-white object-contain p-1 shadow-sm shadow-teal-100"
             />
             <div>
               <p className="text-lg font-bold leading-tight tracking-tight text-slate-900 sm:text-xl">
@@ -45,7 +45,7 @@ export function SiteHeader({ locale }: Props) {
         </div>
         <nav className="mt-3 flex gap-4 overflow-x-auto whitespace-nowrap pb-1 text-sm text-slate-700">
           {links.map((item) => (
-            <Link key={item.href} href={item.href} className="transition hover:text-teal-700">
+            <Link key={item.href} href={item.href} className="rounded-full border border-transparent px-3 py-1.5 transition hover:border-teal-200 hover:bg-teal-50 hover:text-teal-700">
               {item.label}
             </Link>
           ))}

@@ -116,12 +116,13 @@ export const dictionary: Record<Locale, Dictionary> = {
     },
     markets: {
       title: "Thị trường xuất khẩu",
-      intro: "Sản phẩm đã hiện diện tại nhiều thị trường yêu cầu tiêu chuẩn cao.",
+      intro: "Tỷ trọng thị trường xuất khẩu hiện tại của doanh nghiệp theo khu vực đối tác chính.",
       list: [
-        { name: "Hoa Kỳ", detail: "Thị trường trọng điểm với yêu cầu cao về chất lượng và compliance." },
-        { name: "EU", detail: "Đáp ứng tiêu chuẩn kỹ thuật và trách nhiệm xã hội." },
-        { name: "Nhật Bản", detail: "Tập trung độ hoàn thiện chi tiết và giao hàng chính xác." },
-        { name: "Hàn Quốc", detail: "Đáp ứng xu hướng sản phẩm năng động và chất lượng cao." },
+        { name: "Hàn Quốc - 40%", detail: "Thị trường chủ lực, ưu tiên các dòng sản phẩm thời trang và casual chất lượng cao." },
+        { name: "EU - 30%", detail: "Tập trung vào tiêu chuẩn kỹ thuật, tính bền vững và yêu cầu compliance nghiêm ngặt." },
+        { name: "Hoa Kỳ - 15%", detail: "Duy trì năng lực giao hàng ổn định cho các đơn hàng có yêu cầu chất lượng cao." },
+        { name: "Nhật Bản - 10%", detail: "Đáp ứng yêu cầu cao về độ hoàn thiện chi tiết, form dáng và kiểm soát chất lượng." },
+        { name: "Thị trường khác - 5%", detail: "Mở rộng linh hoạt sang các thị trường tiềm năng khác theo từng giai đoạn." },
       ],
     },
     contact: {
@@ -207,12 +208,13 @@ export const dictionary: Record<Locale, Dictionary> = {
     },
     markets: {
       title: "Export markets",
-      intro: "Our products are serving demanding international markets.",
+      intro: "Current export market distribution across key international customer regions.",
       list: [
-        { name: "United States", detail: "Core market with strict quality and compliance requirements." },
-        { name: "European Union", detail: "Aligned with technical standards and social responsibility expectations." },
-        { name: "Japan", detail: "Focused on precision and consistent delivery quality." },
-        { name: "South Korea", detail: "Supporting dynamic product trends with premium workmanship." },
+        { name: "South Korea - 40%", detail: "Primary market, focused on premium fashion and casual garment programs." },
+        { name: "European Union - 30%", detail: "Aligned with strict technical standards, sustainability targets, and compliance." },
+        { name: "United States - 15%", detail: "Stable volume with high expectations for quality consistency and delivery." },
+        { name: "Japan - 10%", detail: "High-detail programs requiring precision finishing and strong quality control." },
+        { name: "Other markets - 5%", detail: "Flexible expansion into additional potential markets by growth phase." },
       ],
     },
     contact: {
